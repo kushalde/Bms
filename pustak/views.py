@@ -5,6 +5,9 @@ from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth import authenticate,logout,login
 from django.contrib.auth.decorators import login_required
+from django.core.mail import send_mail
+from django.conf import settings
+
 
 @login_required(login_url='/login/')
 def book(request):
@@ -37,15 +40,12 @@ def update_book(request,id):
         if bi:
           queryset.book_image = bi
         queryset.save()
-        
+        return redirect('/')
         
     context = {'book':queryset}
     return render(request,'pustak/updatebooks.html',context)
     
 
-
-from django.core.mail import send_mail
-from django.conf import settings
 
 
 
