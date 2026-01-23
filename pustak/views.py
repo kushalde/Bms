@@ -41,6 +41,7 @@ def update_book(request,id):
         
     context = {'book':queryset}
     return render(request,'pustak/updatebooks.html',context)
+    
 
 
 from django.core.mail import send_mail
